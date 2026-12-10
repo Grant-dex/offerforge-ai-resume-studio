@@ -26,7 +26,7 @@ const sections = [
   { path: "/export", label: "预览与导出", icon: FileCheck2 }
 ];
 type ToolTab = "edit" | "guide" | "ai";
-const toolTabs = [{key:"edit",label:"编辑内容",icon:FileText},{key:"guide",label:"写作参考",icon:BookOpen},{key:"ai",label:"岗位建议",icon:Sparkles}] as const;
+const toolTabs = [{key:"edit",label:"编辑内容",icon:FileText},{key:"guide",label:"写作参考",icon:BookOpen},{key:"ai",label:"AI 优化",icon:Sparkles}] as const;
 
 function MainEditor() {
   const location = useLocation();
@@ -96,7 +96,7 @@ function MainEditor() {
 
   return (
     <div className="editor-app" data-template={template}>
-      <TopBar saveError={saveError} onManage={() => setManagerOpen(true)} onCheck={() => setChecksOpen(!checksOpen)} checksOpen={checksOpen} onExport={() => navigate('/export')} managerButtonRef={managerButton} />
+      <TopBar saveError={saveError} onManage={() => setManagerOpen(true)} onCheck={() => setChecksOpen(!checksOpen)} checksOpen={checksOpen} onExport={() => navigate('/export')} onAI={() => { setTab("ai"); setMobileView("edit"); requestAnimationFrame(() => document.getElementById("tool-tab-ai")?.scrollIntoView({ block: "nearest", behavior: "smooth" })); }} aiActive={tab === "ai"} managerButtonRef={managerButton} />
       <div className="workspace-toolbar">
         <TemplatePicker />
         <span className="workflow-caption">完善经历 <span aria-hidden="true">→</span> 针对岗位优化 <span aria-hidden="true">→</span> 检查与导出</span>
